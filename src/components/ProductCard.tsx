@@ -18,8 +18,7 @@ export default function ProductCard({ product, addToCart }: Props) {
             <div className="product-card__body">
                 <h2 className="product-card__name">{product.name}</h2>
                 <p className="product-card__description">{product.description}</p>
-                <p className="product-card__price">{product.price}€</p>
-                <p className="product-card__quantity">Available: {product.quantity}</p>
+                <p className="product-card__price">{product.price.toFixed(2)}€</p>                <p className="product-card__quantity">Available: {product.quantity}</p>
                 <button className="product-card__add-to-cart" onClick={() => addToCart(product)} disabled={product.quantity === 0}>
                     Add to Cart
                 </button>
