@@ -1,0 +1,233 @@
+/* En-tête */
+
+.header {
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+}
+
+.header__title {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 1.25rem var(--page-padding);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.main {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 2rem var(--page-padding) 4rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* Sur grand écran, le panier passe à droite de la liste des produits */
+@media (min-width: 56rem) {
+  .main {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    align-items: start;
+  }
+
+  /* Le panier reste visible pendant le défilement de la page */
+  .cart {
+    position: sticky;
+    top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+  }
+
+  /* Le total reste visible en bas du panier quand celui-ci défile */
+  .cart__total {
+    position: sticky;
+    bottom: -1rem; /* compense le padding de .cart */
+  }
+}
+
+/* Liste des produits : le nombre de colonnes s'adapte à la largeur disponible */
+
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1.5rem;
+}
+
+/* Carte produit */
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.product-card__image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+/* Affiché à la place de l'image quand le produit n'en a pas */
+.product-card__image--placeholder {
+  display: grid;
+  place-items: center;
+  background-color: var(--color-placeholder);
+  color: var(--color-placeholder-text);
+  font-size: 6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.product-card__body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 0.5rem;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.product-card__name {
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+/* Description limitée à 3 lignes */
+.product-card__description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+/* margin-top: auto aligne les prix en bas des cartes d'une même ligne */
+.product-card__price {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  color: var(--color-accent);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.product-card__quantity {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.product-card__add-to-cart {
+  margin-top: 0.25rem;
+  padding: 0.625rem 1rem;
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.product-card__add-to-cart:hover {
+  background-color: var(--color-accent-dark);
+}
+
+/* Produit en rupture de stock */
+.product-card__add-to-cart:disabled {
+  background-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+
+/* Panier */
+
+.cart {
+  padding: 1rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.cart__title {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+/* Les marges négatives compensent le padding de .cart : le total occupe toute la largeur */
+.cart__total {
+  margin: 1rem -1rem -1rem;
+  padding: 1rem;
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-radius: 0 0 var(--radius) var(--radius);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+/* Le nom sur toute la largeur, puis le prix et la quantité à gauche, les boutons à droite */
+.cart-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  column-gap: 0.5rem;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+.cart-item__name {
+  grid-column: 1 / -1;
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.cart-item__price,
+.cart-item__quantity {
+  grid-column: 1;
+}
+
+.cart-item__price {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.cart-item__quantity {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.cart-item__remove,
+.cart-item__add {
+  grid-row: 2 / span 2;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  background-color: var(--color-surface);
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.cart-item__remove {
+  grid-column: 2;
+}
+
+.cart-item__add {
+  grid-column: 3;
+}
+
+.cart-item__remove:hover,
+.cart-item__add:hover {
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+}
+
+.cart-item__add:disabled {
+  background-color: var(--color-background);
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+}

@@ -1,0 +1,57 @@
+import { useEffect, useState } from 'react';
+import './App.css'
+import { getCollection, type CartProduct, type Product } from './api';
+import ProductList from './components/ProductList';
+import Cart from './components/Cart';
+
+function App() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [cartItems, setCartItems] = useState<CartProduct[]>([]);
+
+  function addToCart(product: Product) {
+    const p = cartItems.find(item => item.id === product.id);
+    const cartProduct = { ...product, cartQty: p ? p.cartQty + 1 : 1, quantity: product.quantity - 1 };
+    if (p) {
+      setCartItems(prevItems => prevItems.map(item => item.id === product.id ? cartProduct : item));
+    } else {
+      setCartItems(prevItems => [...prevItems, cartProduct]);
+    }
+    setProducts(prevProducts => prevProducts.map(item => item.id === product.id ? { ...item, quantity: item.quantity - 1 } : item));
+  }
+
+  function removeFromCart(product: CartProduct) {
+    const p = cartItems.find(item => item.id === product.id);
+    if (p) {
+      if (p.cartQty > 1) {
+        const cartProduct = { ...product, cartQty: p.cartQty - 1, quantity: product.quantity + 1 };
+        setCartItems(prevItems => prevItems.map(item => item.id === product.id ? cartProduct : item));
+      } else {
+        setCartItems(prevItems => prevItems.filter(item => item.id !== product.id));
+      }
+    }
+    setProducts(prevProducts => prevProducts.map(item => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item));
+  }
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      const products = await getCollection<Product>('/products');
+      setProducts(products);
+    };
+
+    fetchProducts();
+  }, []);
+
+  return (
+    <>
+      <header className="header">
+        <h1 className="header__title">Ecommerce</h1>
+      </header>
+      <main className="main">
+        <ProductList products={products} addToCart={addToCart} />
+        <Cart products={cartItems} addToCart={addToCart} removeFromCart={removeFromCart} />
+      </main>
+    </>
+  )
+}
+
+export default App

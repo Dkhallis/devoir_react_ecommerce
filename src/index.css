@@ -1,0 +1,59 @@
+/* Styles globaux : variables, reset et éléments de base */
+
+:root {
+  --color-background: #f1f4f3;
+  --color-surface: #ffffff;
+  --color-text: #17211d;
+  --color-text-muted: #56635d;
+  --color-border: #dbe2df;
+  --color-accent: #0b6b4f;
+  --color-accent-dark: #07503b;
+  --color-placeholder: #dfe9e4;
+  --color-placeholder-text: #8aa698;
+
+  --page-width: 80rem;
+  --page-padding: clamp(1rem, 4vw, 2.5rem);
+  --radius: 0.5rem;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
