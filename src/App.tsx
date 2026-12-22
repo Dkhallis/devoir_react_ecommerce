@@ -55,6 +55,10 @@ function App() {
     fetchProducts();
   }, []);
 
+  const visibleProducts = products.filter(product =>
+    selectedCategory === '' || product.category.id === Number(selectedCategory)
+  );
+
   return (
     <>
       <header className="header">
@@ -62,7 +66,7 @@ function App() {
       </header>
       <main className="main">
         <ProductFilters categories={categories} selectedCategory={selectedCategory} setSelectedCategory={setSelectedCategory} />
-        <ProductList products={products} addToCart={addToCart} />
+        <ProductList products={visibleProducts} addToCart={addToCart} />
         <Cart products={cartItems} addToCart={addToCart} removeFromCart={removeFromCart} clearCart={clearCart} />      
       </main>
     </>
