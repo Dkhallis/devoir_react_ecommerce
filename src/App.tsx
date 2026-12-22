@@ -10,6 +10,7 @@ function App() {
   const [cartItems, setCartItems] = useState<CartProduct[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [selectedCategory, setSelectedCategory] = useState('');
+  const [sort, setSort] = useState('default');
 
   function addToCart(product: Product) {
     const p = cartItems.find(item => item.id === product.id);
@@ -58,6 +59,8 @@ function App() {
   const visibleProducts = products.filter(product =>
     selectedCategory === '' || product.category.id === Number(selectedCategory)
   );
+  if (sort === 'asc') visibleProducts.sort((a, b) => a.price - b.price);
+  if (sort === 'desc') visibleProducts.sort((a, b) => b.price - a.price);
 
   return (
     <>
@@ -65,7 +68,7 @@ function App() {
         <h1 className="header__title">Ecommerce</h1>
       </header>
       <main className="main">
-        <ProductFilters categories={categories} selectedCategory={selectedCategory} setSelectedCategory={setSelectedCategory} />
+        <ProductFilters categories={categories} selectedCategory={selectedCategory} setSelectedCategory={setSelectedCategory} sort={sort} setSort={setSort} />
         <ProductList products={visibleProducts} addToCart={addToCart} />
         <Cart products={cartItems} addToCart={addToCart} removeFromCart={removeFromCart} clearCart={clearCart} />      
       </main>
