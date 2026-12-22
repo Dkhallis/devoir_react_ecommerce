@@ -32,6 +32,14 @@ function App() {
     setProducts(prevProducts => prevProducts.map(item => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item));
   }
 
+  function clearCart() {
+    setProducts(prevProducts => prevProducts.map(product => {
+      const item = cartItems.find( item => item.id === product.id);
+      return item ? { ...product, quantity: product.quantity + item.cartQty } : product;
+    }));
+    setCartItems([]);
+  }
+
   useEffect(() => {
     const fetchProducts = async () => {
       const products = await getCollection<Product>('/products');
@@ -48,7 +56,7 @@ function App() {
       </header>
       <main className="main">
         <ProductList products={products} addToCart={addToCart} />
-        <Cart products={cartItems} addToCart={addToCart} removeFromCart={removeFromCart} />
+        <Cart products={cartItems} addToCart={addToCart} removeFromCart={removeFromCart} clearCart={clearCart} />      
       </main>
     </>
   )
