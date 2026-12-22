@@ -15,7 +15,11 @@ export default function Cart({ products, addToCart, removeFromCart }: Props) {
         <div className="cart">
             <h2 className="cart__title">Cart ({itemCount})</h2>
             {items}
-            <p className="cart__total">Total: {total.toFixed(2)}€</p>
+            {itemCount === 0 ? ( 
+                <p>Your cart is empty</p>
+            ) : (
+                <p className="cart__total">Total: {total.toFixed(2)}€</p>
+            )}    
         </div>
     )
 }
