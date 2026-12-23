@@ -57,7 +57,7 @@ function App() {
   }, []);
 
   const visibleProducts = products.filter(product =>
-    selectedCategory === '' || product.category.id === Number(selectedCategory)
+  selectedCategory === '' || product.category['@id'] === selectedCategory
   );
   if (sort === 'asc') visibleProducts.sort((a, b) => a.price - b.price);
   if (sort === 'desc') visibleProducts.sort((a, b) => b.price - a.price);

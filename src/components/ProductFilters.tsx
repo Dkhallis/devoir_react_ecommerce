@@ -15,7 +15,7 @@ export default function ProductFilters({ categories, selectedCategory, setSelect
             <select aria-label="Category" value={selectedCategory} onChange={e => setSelectedCategory(e.target.value)}>
                 <option value="">All categories</option>
                 {categories.map(category => (
-                    <option key={category.id} value={category.id}>{category.name}</option>
+                    <option key={category['@id']} value={category['@id']}>{category.name}</option>
                 ))}
             </select>
             <select aria-label="Sort" value={sort} onChange={e => setSort(e.target.value)}>
