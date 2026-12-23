@@ -12,6 +12,8 @@ function App() {
   const [selectedCategory, setSelectedCategory] = useState('');
   const [sort, setSort] = useState('default');
   const [total, setTotal] = useState(0);
+  const [nextUrl, setNextUrl] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   function addToCart(product: Product) {
     const p = cartItems.find(item => item.id === product.id);
@@ -45,12 +47,22 @@ function App() {
     setCartItems([]);
   }
 
+  async function loadMore() {
+    if (!nextUrl) return;
+    setIsLoading(true);
+    const data =await getCollection<Product>(nextUrl);
+    setProducts(prevProducts => [...prevProducts, ...data.items]);
+    setNextUrl(data.next);
+    setIsLoading(false);
+  }
+
   useEffect(() => {
     
     const fetchProducts = async () => {
       const productsData = await getCollection<Product>('/products');
       setProducts(productsData.items);
       setTotal(productsData.total);
+      setNextUrl(productsData.next)
 
       const categoriesData = await getCollection<Category>('/categories');
       setCategories(categoriesData.items);
@@ -74,6 +86,11 @@ function App() {
         <ProductFilters categories={categories} selectedCategory={selectedCategory} setSelectedCategory={setSelectedCategory} sort={sort} setSort={setSort} count={visibleProducts.length} />
         <ProductList products={visibleProducts} addToCart={addToCart} />
         <p>{products.length} of {total} products loaded</p>
+        {nextUrl &&(
+          <button onClick={loadMore} disabled={isLoading}>
+            {isLoading ? 'Loading...' : 'Load more'}
+          </button>
+        )}
         <Cart products={cartItems} addToCart={addToCart} removeFromCart={removeFromCart} clearCart={clearCart} />      
       </main>
     </>
