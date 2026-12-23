@@ -13,9 +13,7 @@ export default function CartItem({ product, addToCart, removeFromCart }: Props) 
             <p className="cart-item__price">Price: {product.price.toFixed(2)}€</p>            
             <p className="cart-item__quantity">Quantity: {product.cartQty}</p>
             <button className="cart-item__remove" onClick={() => removeFromCart(product)}>-</button>
-            <button className="cart-item__add" onClick={() => addToCart(product)} disabled={product.quantity === 0}>
-                +
-            </button>
+            <button className="cart-item__add" onClick={() => addToCart(product)} disabled={product.cartQty >= product.quantity}>+</button>
         </div>
     )
 }

@@ -15,37 +15,29 @@ function App() {
   const [nextUrl, setNextUrl] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
-  function addToCart(product: Product) {
-    const p = cartItems.find(item => item.id === product.id);
-    const cartProduct = { ...product, cartQty: p ? p.cartQty + 1 : 1, quantity: product.quantity - 1 };
-    if (p) {
-      setCartItems(prevItems => prevItems.map(item => item.id === product.id ? cartProduct : item));
-    } else {
-      setCartItems(prevItems => [...prevItems, cartProduct]);
-    }
-    setProducts(prevProducts => prevProducts.map(item => item.id === product.id ? { ...item, quantity: item.quantity - 1 } : item));
-  }
+      function addToCart(product: Product) {
+      const item = cartItems.find(item => item.id === product.id);
+      const cartQty = item ? item.cartQty : 0;
+      if (cartQty >= product.quantity) return;
 
-  function removeFromCart(product: CartProduct) {
-    const p = cartItems.find(item => item.id === product.id);
-    if (p) {
-      if (p.cartQty > 1) {
-        const cartProduct = { ...product, cartQty: p.cartQty - 1, quantity: product.quantity + 1 };
-        setCartItems(prevItems => prevItems.map(item => item.id === product.id ? cartProduct : item));
+      if (item) {
+        setCartItems(prevItems => prevItems.map(item => item.id === product.id ? { ...item, cartQty: item.cartQty + 1 } : item));
+      } else {
+        setCartItems(prevItems => [...prevItems, { ...product, cartQty: 1 }]);
+      }
+    }
+
+    function removeFromCart(product: CartProduct) {
+      if (product.cartQty > 1) {
+        setCartItems(prevItems => prevItems.map(item => item.id === product.id ? { ...item, cartQty: item.cartQty - 1 } : item));
       } else {
         setCartItems(prevItems => prevItems.filter(item => item.id !== product.id));
       }
     }
-    setProducts(prevProducts => prevProducts.map(item => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item));
-  }
 
-  function clearCart() {
-    setProducts(prevProducts => prevProducts.map(product => {
-      const item = cartItems.find( item => item.id === product.id);
-      return item ? { ...product, quantity: product.quantity + item.cartQty } : product;
-    }));
-    setCartItems([]);
-  }
+    function clearCart() {
+      setCartItems([]);
+    }
 
   async function loadMore() {
     if (!nextUrl) return;
@@ -85,7 +77,7 @@ function App() {
       <main className="main">
         <div>
             <ProductFilters categories={categories} selectedCategory={selectedCategory} setSelectedCategory={setSelectedCategory} sort={sort} setSort={setSort} count={visibleProducts.length} />
-            <ProductList products={visibleProducts} addToCart={addToCart} />
+            <ProductList products={visibleProducts} cartItems={cartItems} addToCart={addToCart} />
           <div className="load-more">
               <p>{products.length} of {total} products loaded</p>
             {nextUrl && (
