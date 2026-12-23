@@ -68,7 +68,7 @@ function App() {
         <h1 className="header__title">Ecommerce</h1>
       </header>
       <main className="main">
-        <ProductFilters categories={categories} selectedCategory={selectedCategory} setSelectedCategory={setSelectedCategory} sort={sort} setSort={setSort} />
+        <ProductFilters categories={categories} selectedCategory={selectedCategory} setSelectedCategory={setSelectedCategory} sort={sort} setSort={setSort} count={visibleProducts.length} />
         <ProductList products={visibleProducts} addToCart={addToCart} />
         <Cart products={cartItems} addToCart={addToCart} removeFromCart={removeFromCart} clearCart={clearCart} />      
       </main>

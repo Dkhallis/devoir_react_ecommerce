@@ -6,9 +6,10 @@ interface Props {
     setSelectedCategory: (value: string) => void;
     sort: string;
     setSort: (value: string) => void;
+    count: number;
 }
 
-export default function ProductFilters({ categories, selectedCategory, setSelectedCategory, sort, setSort }: Props) {
+export default function ProductFilters({ categories, selectedCategory, setSelectedCategory, sort, setSort, count }: Props) {
     return (
         <div>
             <select aria-label="Category" value={selectedCategory} onChange={e => setSelectedCategory(e.target.value)}>
@@ -22,6 +23,7 @@ export default function ProductFilters({ categories, selectedCategory, setSelect
                 <option value="asc">Price: low to high</option>
                 <option value="desc">Price: high to low</option>
             </select>
+            <p>{count} products</p>
         </div>
     );
 }
