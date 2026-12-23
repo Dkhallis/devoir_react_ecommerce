@@ -7,7 +7,10 @@ import ProductFilters from './components/ProductFilters';
 
 function App() {
   const [products, setProducts] = useState<Product[]>([]);
-  const [cartItems, setCartItems] = useState<CartProduct[]>([]);
+  const [cartItems, setCartItems] = useState<CartProduct[]>(() => {
+    const savedCart = localStorage.getItem('cart');
+    return savedCart ? JSON.parse(savedCart) as CartProduct[] : [];
+  });  
   const [categories, setCategories] = useState<Category[]>([]);
   const [selectedCategory, setSelectedCategory] = useState('');
   const [sort, setSort] = useState('default');
@@ -62,6 +65,10 @@ function App() {
 
     fetchProducts();
   }, []);
+
+  useEffect(() => {
+  localStorage.setItem('cart', JSON.stringify(cartItems));
+}, [cartItems]);
 
   const visibleProducts = products.filter(product =>
   selectedCategory === '' || product.category['@id'] === selectedCategory
