@@ -11,6 +11,7 @@ function App() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [selectedCategory, setSelectedCategory] = useState('');
   const [sort, setSort] = useState('default');
+  const [total, setTotal] = useState(0);
 
   function addToCart(product: Product) {
     const p = cartItems.find(item => item.id === product.id);
@@ -47,10 +48,12 @@ function App() {
   useEffect(() => {
     
     const fetchProducts = async () => {
-      const products = await getCollection<Product>('/products');
-      setProducts(products);
-      const categories = await getCollection<Category>('/categories');
-      setCategories(categories);
+      const productsData = await getCollection<Product>('/products');
+      setProducts(productsData.items);
+      setTotal(productsData.total);
+
+      const categoriesData = await getCollection<Category>('/categories');
+      setCategories(categoriesData.items);
     };
 
     fetchProducts();
@@ -70,6 +73,7 @@ function App() {
       <main className="main">
         <ProductFilters categories={categories} selectedCategory={selectedCategory} setSelectedCategory={setSelectedCategory} sort={sort} setSort={setSort} count={visibleProducts.length} />
         <ProductList products={visibleProducts} addToCart={addToCart} />
+        <p>{products.length} of {total} products loaded</p>
         <Cart products={cartItems} addToCart={addToCart} removeFromCart={removeFromCart} clearCart={clearCart} />      
       </main>
     </>

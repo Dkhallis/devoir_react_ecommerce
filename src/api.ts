@@ -11,7 +11,11 @@ interface Resource {
 interface CollectionBase {
     '@context': string,
     '@id': string,
-    '@type': 'hydra:Collection'
+    '@type': 'hydra:Collection',
+    totalItems?: number,
+    'hydra:totalItems'?: number,
+    view?: { next?: string},
+    'hydra:view'?: {'hydra:next'?: string}
 }
 
 interface CollectionV1<T> extends CollectionBase {
@@ -55,7 +59,7 @@ function isProduct(resource: Resource): resource is Product {
     return resource['@type'] === 'Product';
 }
 
-export async function getCollection<T extends Resource>(url: string): Promise<T[]> {
+export async function getCollection<T extends Resource>(url: string): Promise<{ items: T[], total: number, next: string | null}> {
     const response = await fetch(API_BASE_URL + url);
     const data = await response.json() as Collection<T>;
     let items = data.member ?? data['hydra:member'];
@@ -65,5 +69,9 @@ export async function getCollection<T extends Resource>(url: string): Promise<T[
         }
         return item;
     });
-    return items;
+    return {
+        items,
+        total: data.totalItems ?? data['hydra:totalItems'] ?? 0,
+        next: data.view?.next ?? data['hydra:view']?.['hydra:next'] ?? null
+    };
 }
