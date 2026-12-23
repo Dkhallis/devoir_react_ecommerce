@@ -83,15 +83,19 @@ function App() {
         <h1 className="header__title">Ecommerce</h1>
       </header>
       <main className="main">
-        <ProductFilters categories={categories} selectedCategory={selectedCategory} setSelectedCategory={setSelectedCategory} sort={sort} setSort={setSort} count={visibleProducts.length} />
-        <ProductList products={visibleProducts} addToCart={addToCart} />
-        <p>{products.length} of {total} products loaded</p>
-        {nextUrl &&(
-          <button onClick={loadMore} disabled={isLoading}>
-            {isLoading ? 'Loading...' : 'Load more'}
-          </button>
-        )}
-        <Cart products={cartItems} addToCart={addToCart} removeFromCart={removeFromCart} clearCart={clearCart} />      
+        <div>
+            <ProductFilters categories={categories} selectedCategory={selectedCategory} setSelectedCategory={setSelectedCategory} sort={sort} setSort={setSort} count={visibleProducts.length} />
+            <ProductList products={visibleProducts} addToCart={addToCart} />
+          <div className="load-more">
+              <p>{products.length} of {total} products loaded</p>
+            {nextUrl && (
+              <button className="button" onClick={loadMore} disabled={isLoading}>
+                {isLoading ? 'Loading…' : 'Load more'}
+              </button>
+            )}
+          </div>
+        </div>      
+        <Cart products={cartItems} addToCart={addToCart} removeFromCart={removeFromCart} clearCart={clearCart} />
       </main>
     </>
   )

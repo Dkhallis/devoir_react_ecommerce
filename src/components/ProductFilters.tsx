@@ -11,7 +11,7 @@ interface Props {
 
 export default function ProductFilters({ categories, selectedCategory, setSelectedCategory, sort, setSort, count }: Props) {
     return (
-        <div>
+        <div className="filters">
             <select aria-label="Category" value={selectedCategory} onChange={e => setSelectedCategory(e.target.value)}>
                 <option value="">All categories</option>
                 {categories.map(category => (

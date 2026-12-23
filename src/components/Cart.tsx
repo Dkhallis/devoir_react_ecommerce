@@ -16,7 +16,7 @@ export default function Cart({ products, addToCart, removeFromCart, clearCart}: 
         <div className="cart">
             <h2 className="cart__title">Cart ({itemCount})</h2>
             {items}
-            {itemCount > 0 && <button onClick={clearCart}>Clear cart</button>}
+            {itemCount > 0 && <button className="button"onClick={clearCart}>Clear cart</button>}
             {itemCount === 0 ? ( 
                 <p>Your cart is empty</p>
             ) : (
